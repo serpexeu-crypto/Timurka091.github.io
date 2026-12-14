@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@Timurka091 — Разработка веб-приложений, сайтов и Telegram-ботов</title>
+    <meta name="description" content="Профессиональная разработка современных веб-приложений, продающих сайтов и функциональных ботов для Telegram под ключ.">
+    
+    <!-- Подключение шрифтов Inter и JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        dark: {
+                            900: '#0B0F17',
+                            800: '#111827',
+                            700: '#1A2234',
+                        },
+                        tg: {
+                            blue: '#2AABEE',
+                            cyan: '#22D3EE',
+                            dark: '#1D93D2',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-8px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0B0F17;
+            color: #F8FAFC;
+            overflow-x: hidden;
+        }
+
+        /* Эффект матового стекла */
+        .glass-card {
+            background: rgba(17, 24, 39, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(42, 171, 238, 0.35);
+            box-shadow: 0 12px 40px -10px rgba(42, 171, 238, 0.15);
+            transform: translateY(-2px);
+        }
+
+        /* Градиентный текст */
+        .text-gradient {
+            background: linear-gradient(135deg, #2AABEE 0%, #38BDF8 50%, #2DD4BF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Фоновые декоративные свечения */
+        .glow-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(110px);
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.45;
+        }
+
+        /* Стилизация полосы прокрутки */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0F17;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1E293B;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2AABEE;
+        }
+
+        /* Анимация появления блоков при скролле */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-tg-blue/30 selection:text-white">
+
+    <!-- Фоновые градиентные пятна -->
+    <div class="glow-orb w-[340px] h-[340px] sm:w-[500px] sm:h-[500px] bg-tg-blue/20 -top-24 -left-24"></div>
+    <div class="glow-orb w-[300px] h-[300px] sm:w-[450px] sm:h-[450px] bg-teal-500/15 bottom-10 -right-24"></div>
+
+    <!-- Уведомление (Toast) о копировании -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2.5 px-5 py-3 rounded-2xl bg-slate-900/95 border border-tg-blue/40 text-sm font-medium text-white shadow-2xl shadow-tg-blue/20 opacity-0 pointer-events-none transition-all duration-300 translate-y-4">
+        <svg class="w-5 h-5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+        </svg>
+        <span id="toast-text">Юзернейм @Timurka091 скопирован!</span>
+    </div>
+
+    <!-- Главный контейнер (оптимизирован для мобильного экрана Telegram и аккуратно центрирован на ПК) -->
+    <main class="max-w-3xl mx-auto px-4 sm:px-6 pt-8 pb-16 sm:pt-14 sm:pb-24 space-y-12 sm:space-y-16">
+
+        <!-- 1. HERO-БЛОК -->
+        <section class="glass-card rounded-3xl p-6 sm:p-10 text-center relative overflow-hidden">
+            <!-- Тонкая верхняя полоска-акцент -->
+            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-tg-blue to-transparent opacity-80"></div>
+
+            <!-- Статус доступности -->
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-xs sm:text-sm font-medium mb-6">
+                <span class="relative flex h-2.5 w-2.5">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                </span>
+                Открыт к новым проектам
+            </div>
+
+            <!-- Аватар-монограмма "T" -->
+            <div class="relative w-24 h-24 sm:w-28 sm:h-28 mx-auto mb-5 animate-float">
+                <div class="absolute inset-0 rounded-3xl bg-gradient-to-tr from-tg-blue to-teal-400 blur-md opacity-60"></div>
+                <div class="relative w-full h-full rounded-3xl bg-gradient-to-br from-slate-800 to-slate-950 border border-white/15 flex items-center justify-center shadow-inner">
+                    <span class="text-4xl sm:text-5xl font-extrabold text-gradient tracking-tighter select-none">T</span>
+                </div>
+                <!-- Значок верификации/разработчика -->
+                <div class="absolute -bottom-1.5 -right-1.5 w-8 h-8 rounded-xl bg-tg-blue text-white flex items-center justify-center shadow-lg border-2 border-[#0B0F17]" title="Fullstack & Telegram Developer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Никнейм и специализация -->
+            <div class="space-y-2 mb-6">
+                <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
+                    @Timurka091
+                </h1>
+                <p class="font-mono text-xs sm:text-sm text-tg-blue uppercase tracking-widest">
+                    Fullstack Web & Telegram Developer
+                </p>
+            </div>
+
+            <!-- Подзаголовок -->
+            <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-xl mx-auto mb-8 font-normal">
+                Разработка современных веб-приложений, продающих сайтов и функциональных ботов для Telegram под ключ. Превращаю бизнес-идеи в надежные, быстрые и продуманные цифровые продукты.
+            </p>
+
+            <!-- Две главные кнопки -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5 max-w-md mx-auto">
+                <a href="https://t.me/Timurka091" target="_blank" rel="noopener noreferrer"
+                   class="flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-tg-blue to-sky-500 hover:from-sky-400 hover:to-teal-400 text-slate-950 font-semibold text-sm sm:text-base shadow-lg shadow-tg-blue/25 transition-all duration-300 active:scale-[0.98]">
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                        <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                    </svg>
+                    Написать в Telegram
+                </a>
+
+                <button type="button" onclick="copyUsername()"
+                        class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-tg-blue/40 text-slate-200 font-medium text-sm sm:text-base transition-all duration-300 active:scale-[0.98]">
+                    <svg class="w-4 h-4 text-tg-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                    </svg>
+                    Скопировать @Timurka091
+                </button>
+            </div>
+        </section>
+
+        <!-- 2. БЛОК «ОБО МНЕ И ПОДХОД К РАБОТЕ» -->
+        <section class="reveal glass-card rounded-3xl p-6 sm:p-8 space-y-5">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-tg-blue/15 border border-tg-blue/30 flex items-center justify-center text-tg-blue shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white">Обо мне и подход к работе</h2>
+                    <p class="text-xs font-mono text-slate-400">Инженерная точность и фокус на результат</p>
+                </div>
+            </div>
+
+            <div class="space-y-4 text-slate-300 text-sm sm:text-base leading-relaxed">
+                <p>
+                    Я убежден, что качественный цифровой продукт начинается не с первой строчки кода, а с глубокого понимания задач вашего бизнеса или личного бренда. Каждый проект я создаю индивидуально с нуля, отказываясь от громоздких шаблонных решений в пользу <span class="text-white font-medium">чистой, масштабируемой архитектуры</span> и продуманной бизнес-логики.
+                </p>
+                <p>
+                    В своей работе я уделяю особое внимание деталям, которые напрямую влияют на конверсию и лояльность пользователей: мгновенная загрузка страниц, интуитивно понятный интерфейс, безупречная адаптация под мобильные экраны и стабильная работа сервисов даже под высокой нагрузкой.
+                </p>
+                <p>
+                    Для меня принципиально важна <span class="text-white font-medium">прозрачная коммуникация на каждом этапе</span>. Вы всегда понимаете, на какой стадии находится задача, получаете промежуточные демонстрации результата и можете рассчитывать на строгое соблюдение оговоренных сроков без неприятных сюрпризов.
+                </p>
+            </div>
+
+            <!-- Ключевые принципы в мини-плашках -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+                <div class="p-3 rounded-2xl bg-white/[0.03] border border-white/5 text-center">
+                    <div class="text-tg-blue font-mono font-bold text-sm sm:text-base">100%</div>
+                    <div class="text-xs text-slate-400 mt-0.5">С нуля под задачу</div>
+                </div>
+                <div class="p-3 rounded-2xl bg-white/[0.03] border border-white/5 text-center">
+                    <div class="text-teal-400 font-mono font-bold text-sm sm:text-base">Clean Code</div>
+                    <div class="text-xs text-slate-400 mt-0.5">Чистая архитектура</div>
+                </div>
+                <div class="p-3 rounded-2xl bg-white/[0.03] border border-white/5 text-center">
+                    <div class="text-sky-400 font-mono font-bold text-sm sm:text-base">Mobile-First</div>
+                    <div class="text-xs text-slate-400 mt-0.5">Идеально на телефонах</div>
+                </div>
+                <div class="p-3 rounded-2xl bg-white/[0.03] border border-white/5 text-center">
+                    <div class="text-emerald-400 font-mono font-bold text-sm sm:text-base">В срок</div>
+                    <div class="text-xs text-slate-400 mt-0.5">Четкий дедлайн</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. БЛОК «ЧЕМ Я ЗАНИМАЮСЬ» -->
+        <section class="reveal space-y-5">
+            <div class="px-1">
+                <h2 class="text-xl sm:text-2xl font-bold text-white">Чем я занимаюсь</h2>
+                <p class="text-sm text-slate-400 mt-1">Комплексная разработка инструментов для роста и автоматизации</p>
+            </div>
+
+            <div class="grid grid-cols-1 gap-4">
+                <!-- Карточка 1: Веб-приложения -->
+                <article class="glass-card rounded-3xl p-6 sm:p-7 relative group">
+                    <div class="flex flex-col sm:flex-row sm:items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-tg-blue/20 to-sky-500/10 border border-tg-blue/30 flex items-center justify-center text-tg-blue shrink-0 group-hover:scale-105 transition-transform">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                            </svg>
+                        </div>
+                        <div class="space-y-2.5">
+                            <h3 class="text-lg sm:text-xl font-bold text-white group-hover:text-tg-blue transition-colors">
+                                Разработка веб-приложений
+                            </h3>
+                            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                                Создание сложных интерактивных веб-сервисов, функциональных личных кабинетов, внутренних CRM-систем, аналитических панелей и полноценных SaaS-платформ. Беру на себя полный цикл разработки: от проектирования серверной логики и структуры баз данных до создания отзывчивого, быстрого и удобного клиентского интерфейса с разграничением прав доступа и защитой данных.
+                            </p>
+                            <div class="flex flex-wrap gap-2 pt-1">
+                                <span class="px-2.5 py-1 rounded-lg bg-white/5 text-xs font-mono text-slate-300">Личные кабинеты</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-white/5 text-xs font-mono text-slate-300">CRM и дашборды</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-white/5 text-xs font-mono text-slate-300">REST API & БД</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Карточка 2: Создание сайтов под ключ -->
+                <article class="glass-card rounded-3xl p-6 sm:p-7 relative group">
+                    <div class="flex flex-col sm:flex-row sm:items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-teal-500/20 to-emerald-500/10 border border-teal-500/30 flex items-center justify-center text-teal-400 shrink-0 group-hover:scale-105 transition-transform">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                            </svg>
+                        </div>
+                        <div class="space-y-2.5">
+                            <h3 class="text-lg sm:text-xl font-bold text-white group-hover:text-teal-400 transition-colors">
+                                Создание сайтов под ключ
+                            </h3>
+                            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                                Проектирование и разработка современных продающих лендингов, имиджевых корпоративных сайтов, ярких промо-страниц и интернет-магазинов. Обеспечиваю безупречную адаптивную верстку под любые диагонали экранов, плавные микроанимации, высокую скорость загрузки и полную техническую готовность к поисковому продвижению и запуску рекламного трафика.
+                            </p>
+                            <div class="flex flex-wrap gap-2 pt-1">
+                                <span class="px-2.5 py-1 rounded-lg bg-white/5 text-xs font-mono text-slate-300">Landing Page</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-white/5 text-xs font-mono text-slate-300">Корпоративные сайты</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-white/5 text-xs font-mono text-slate-300">E-commerce</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Карточка 3: Боты для Telegram и Mini Apps -->
+                <article class="glass-card rounded-3xl p-6 sm:p-7 relative group">
+                    <div class="flex flex-col sm:flex-row sm:items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-500/20 to-indigo-500/10 border border-sky-500/30 flex items-center justify-center text-sky-400 shrink-0 group-hover:scale-105 transition-transform">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+                            </svg>
+                        </div>
+                        <div class="space-y-2.5">
+                            <h3 class="text-lg sm:text-xl font-bold text-white group-hover:text-sky-400 transition-colors">
+                                Боты для Telegram и Mini Apps
+                            </h3>
+                            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                                Разработка отказоустойчивых Telegram-ботов любой сложности: автоматизация приема и обработки заявок, интеграция платежных систем и рекуррентных подписок, многоступенчатые воронки продаж, системы онлайн-бронирования, парсинг данных и синхронизация с внешними API. Также создаю современные веб-приложения (Telegram Mini Apps), работающие прямо внутри мессенджера.
+                            </p>
+                            <div class="flex flex-wrap gap-2 pt-1">
+                                <span class="px-2.5 py-1 rounded-lg bg-white/5 text-xs font-mono text-slate-300">Telegram Mini Apps</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-white/5 text-xs font-mono text-slate-300">Прием оплат</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-white/5 text-xs font-mono text-slate-300">Интеграции с CRM</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 4. БЛОК «КАК СТРОИТСЯ РАБОТА» -->
+        <section class="reveal glass-card rounded-3xl p-6 sm:p-8 space-y-6">
+            <div>
+                <h2 class="text-xl sm:text-2xl font-bold text-white">Как строится работа</h2>
+                <p class="text-sm text-slate-400 mt-1">Понятный и предсказуемый процесс от первой идеи до релиза</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- Шаг 01 -->
+                <div class="p-5 rounded-2xl bg-white/[0.025] border border-white/10 hover:border-tg-blue/30 transition-colors space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="font-mono text-sm font-bold text-tg-blue bg-tg-blue/10 px-2.5 py-1 rounded-lg">01</span>
+                        <span class="text-xs font-mono text-slate-500">Старт</span>
+                    </div>
+                    <h3 class="text-base sm:text-lg font-bold text-white">Анализ задачи и брифинг</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Глубоко погружаюсь в специфику вашего проекта, помогаю структурировать идеи, сформировать понятное техническое задание и подобрать оптимальный технологический стек.
+                    </p>
+                </div>
+
+                <!-- Шаг 02 -->
+                <div class="p-5 rounded-2xl bg-white/[0.025] border border-white/10 hover:border-tg-blue/30 transition-colors space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="font-mono text-sm font-bold text-tg-blue bg-tg-blue/10 px-2.5 py-1 rounded-lg">02</span>
+                        <span class="text-xs font-mono text-slate-500">Архитектура</span>
+                    </div>
+                    <h3 class="text-base sm:text-lg font-bold text-white">Проектирование и интерфейс</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Продумываю логику работы системы, пользовательские сценарии, структуру базы данных и визуальную подачу так, чтобы продуктом было легко и приятно пользоваться.
+                    </p>
+                </div>
+
+                <!-- Шаг 03 -->
+                <div class="p-5 rounded-2xl bg-white/[0.025] border border-white/10 hover:border-tg-blue/30 transition-colors space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="font-mono text-sm font-bold text-tg-blue bg-tg-blue/10 px-2.5 py-1 rounded-lg">03</span>
+                        <span class="text-xs font-mono text-slate-500">Реализация</span>
+                    </div>
+                    <h3 class="text-base sm:text-lg font-bold text-white">Разработка и тестирование</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Пишу чистый, структурированный и поддерживаемый код. Тщательно тестирую каждый модуль на различных устройствах, браузерах и нестандартных сценариях работы.
+                    </p>
+                </div>
+
+                <!-- Шаг 04 -->
+                <div class="p-5 rounded-2xl bg-white/[0.025] border border-white/10 hover:border-tg-blue/30 transition-colors space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="font-mono text-sm font-bold text-tg-blue bg-tg-blue/10 px-2.5 py-1 rounded-lg">04</span>
+                        <span class="text-xs font-mono text-slate-500">Релиз</span>
+                    </div>
+                    <h3 class="text-base sm:text-lg font-bold text-white">Запуск и поддержка</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Разворачиваю проект на боевом сервере, настраиваю домены и SSL-сертификаты, передаю все права и доступы, а также остаюсь на связи для дальнейшего развития проекта.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. ИНТЕРАКТИВНЫЙ БЛОК «БЫСТРЫЙ СТАРТ / КОНСТРУКТОР ЗАЯВКИ» -->
+        <section id="order-builder" class="reveal glass-card rounded-3xl p-6 sm:p-8 border-tg-blue/25 relative overflow-hidden space-y-6">
+            <div class="absolute -right-16 -top-16 w-48 h-48 bg-tg-blue/10 rounded-full blur-2xl pointer-events-none"></div>
+
+            <div>
+                <div class="inline-flex items-center gap-2 text-xs font-mono text-tg-blue mb-1.5">
+                    <span>// КОНСТРУКТОР ЗАЯВКИ</span>
+                </div>
+                <h2 class="text-xl sm:text-2xl font-bold text-white">Быстрый старт вашего проекта</h2>
+                <p class="text-sm text-slate-400 mt-1">
+                    Выберите параметры задачи — я сформирую готовое сообщение для быстрого обсуждения в Telegram
+                </p>
+            </div>
+
+            <!-- Выбор типа задачи -->
+            <div class="space-y-2.5">
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400">
+                    1. Что нужно разработать?
+                </label>
+                <div id="service-options" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <button type="button" data-value="Веб-приложение"
+                            class="service-btn active-option text-left px-4 py-3 rounded-xl border border-tg-blue bg-tg-blue/15 text-white font-medium text-sm transition-all flex items-center justify-between">
+                        <span>Веб-приложение</span>
+                        <span class="w-2 h-2 rounded-full bg-tg-blue"></span>
+                    </button>
+                    <button type="button" data-value="Сайт под ключ"
+                            class="service-btn text-left px-4 py-3 rounded-xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.06] text-slate-300 font-medium text-sm transition-all flex items-center justify-between">
+                        <span>Сайт под ключ</span>
+                        <span class="w-2 h-2 rounded-full bg-transparent"></span>
+                    </button>
+                    <button type="button" data-value="Telegram-бот / Mini App"
+                            class="service-btn text-left px-4 py-3 rounded-xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.06] text-slate-300 font-medium text-sm transition-all flex items-center justify-between">
+                        <span>Telegram-бот / Mini App</span>
+                        <span class="w-2 h-2 rounded-full bg-transparent"></span>
+                    </button>
+                    <button type="button" data-value="Комплексное решение"
+                            class="service-btn text-left px-4 py-3 rounded-xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.06] text-slate-300 font-medium text-sm transition-all flex items-center justify-between">
+                        <span>Комплексное решение</span>
+                        <span class="w-2 h-2 rounded-full bg-transparent"></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Выбор примерного срока -->
+            <div class="space-y-2.5">
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400">
+                    2. Ориентировочные сроки
+                </label>
+                <div id="deadline-options" class="flex flex-wrap gap-2">
+                    <button type="button" data-value="Срочно (до 7 дней)"
+                            class="deadline-btn px-3.5 py-2 rounded-xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.06] text-slate-300 text-xs sm:text-sm font-medium transition-all">
+                        Срочно (до 7 дней)
+                    </button>
+                    <button type="button" data-value="В течение 2–3 недель"
+                            class="deadline-btn active-deadline px-3.5 py-2 rounded-xl border border-tg-blue bg-tg-blue/15 text-white text-xs sm:text-sm font-medium transition-all">
+                        В течение 2–3 недель
+                    </button>
+                    <button type="button" data-value="От 1 месяца (масштабный проект)"
+                            class="deadline-btn px-3.5 py-2 rounded-xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.06] text-slate-300 text-xs sm:text-sm font-medium transition-all">
+                        От 1 месяца
+                    </button>
+                    <button type="button" data-value="Пока оцениваю бюджет и сроки"
+                            class="deadline-btn px-3.5 py-2 rounded-xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.06] text-slate-300 text-xs sm:text-sm font-medium transition-all">
+                        Нужна консультация
+                    </button>
+                </div>
+            </div>
+
+            <!-- Краткое описание задачи -->
+            <div class="space-y-2">
+                <label for="task-details" class="block text-xs font-semibold uppercase tracking-wider text-slate-400">
+                    3. Пара слов о вашей задаче (необязательно)
+                </label>
+                <textarea id="task-details" rows="3"
+                          placeholder="Например: нужен Telegram-бот для записи клиентов с приемом оплаты или современный лендинг для запуска продукта..."
+                          class="w-full rounded-2xl bg-slate-950/70 border border-white/10 focus:border-tg-blue focus:ring-1 focus:ring-tg-blue outline-none px-4 py-3 text-sm text-white placeholder-slate-500 transition-all resize-none"></textarea>
+            </div>
+
+            <!-- Предпросмотр сформированного сообщения -->
+            <div class="p-4 rounded-2xl bg-slate-950/80 border border-white/5 space-y-1.5">
+                <div class="text-[11px] font-mono uppercase tracking-wider text-slate-500">Предпросмотр сообщения в Telegram:</div>
+                <p id="message-preview" class="text-xs sm:text-sm text-slate-300 font-mono whitespace-pre-line leading-relaxed"></p>
+            </div>
+
+            <!-- Кнопка отправки -->
+            <a id="send-tg-btn" href="https://t.me/Timurka091" target="_blank" rel="noopener noreferrer"
+               class="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-gradient-to-r from-tg-blue to-teal-400 hover:brightness-110 text-slate-950 font-bold text-sm sm:text-base shadow-xl shadow-tg-blue/20 transition-all duration-300 active:scale-[0.99]">
+                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                    <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                </svg>
+                Отправить заявку в Telegram
+            </a>
+        </section>
+
+        <!-- 6. ПОДВАЛ (FOOTER) -->
+        <footer class="pt-4 pb-6 text-center space-y-3 border-t border-white/5">
+            <div class="flex items-center justify-center gap-2 text-sm text-slate-400">
+                <span>Прямая связь:</span>
+                <a href="https://t.me/Timurka091" target="_blank" rel="noopener noreferrer"
+                   class="font-mono font-semibold text-tg-blue hover:text-sky-300 transition-colors">
+                    @Timurka091
+                </a>
+            </div>
+            <p class="text-xs text-slate-500">
+                © <span id="current-year"></span> @Timurka091. Разработка веб-приложений, сайтов и ботов для Telegram.
+            </p>
+        </footer>
+
+    </main>
+
+    <script>
+        // Установка актуального года в подвале
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Функция копирования юзернейма с fallback для iFrame и мобильных браузеров
+        function copyUsername() {
+            const username = '@Timurka091';
+            const textArea = document.createElement('textarea');
+            textArea.value = username;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-9999px';
+            document.body.appendChild(textArea);
+            textArea.select();
+            
+            try {
+                document.execCommand('copy');
+                showToast('Юзернейм @Timurka091 скопирован в буфер обмена');
+            } catch (err) {
+                showToast('Не удалось скопировать, нажмите на @Timurka091');
+            }
+            
+            document.body.removeChild(textArea);
+        }
+
+        // Показ всплывающего уведомления
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastText = document.getElementById('toast-text');
+            toastText.textContent = message;
+            
+            toast.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 3000);
+        }
+
+        // Логика конструктора заявки
+        let selectedService = 'Веб-приложение';
+        let selectedDeadline = 'В течение 2–3 недель';
+
+        const serviceButtons = document.querySelectorAll('.service-btn');
+        const deadlineButtons = document.querySelectorAll('.deadline-btn');
+        const taskDetailsInput = document.getElementById('task-details');
+        const messagePreview = document.getElementById('message-preview');
+        const sendTgBtn = document.getElementById('send-tg-btn');
+
+        function updateOrderMessage() {
+            const details = taskDetailsInput.value.trim();
+            let message = `Здравствуйте! Пишу с вашей визитки.\n\n• Задача: ${selectedService}\n• Сроки: ${selectedDeadline}`;
+            
+            if (details) {
+                message += `\n• Описание: ${details}`;
+            }
+
+            messagePreview.textContent = message;
+
+            const encodedMessage = encodeURIComponent(message);
+            sendTgBtn.href = `https://t.me/Timurka091?text=${encodedMessage}`;
+        }
+
+        // Обработка кликов по услугам
+        serviceButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                serviceButtons.forEach(b => {
+                    b.classList.remove('border-tg-blue', 'bg-tg-blue/15', 'text-white');
+                    b.classList.add('border-white/10', 'bg-white/[0.03]', 'text-slate-300');
+                    const dot = b.querySelector('span:last-child');
+                    dot.classList.remove('bg-tg-blue');
+                    dot.classList.add('bg-transparent');
+                });
+
+                btn.classList.remove('border-white/10', 'bg-white/[0.03]', 'text-slate-300');
+                btn.classList.add('border-tg-blue', 'bg-tg-blue/15', 'text-white');
+                const activeDot = btn.querySelector('span:last-child');
+                activeDot.classList.remove('bg-transparent');
+                activeDot.classList.add('bg-tg-blue');
+
+                selectedService = btn.dataset.value;
+                updateOrderMessage();
+            });
+        });
+
+        // Обработка кликов по срокам
+        deadlineButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                deadlineButtons.forEach(b => {
+                    b.classList.remove('border-tg-blue', 'bg-tg-blue/15', 'text-white');
+                    b.classList.add('border-white/10', 'bg-white/[0.03]', 'text-slate-300');
+                });
+
+                btn.classList.remove('border-white/10', 'bg-white/[0.03]', 'text-slate-300');
+                btn.classList.add('border-tg-blue', 'bg-tg-blue/15', 'text-white');
+
+                selectedDeadline = btn.dataset.value;
+                updateOrderMessage();
+            });
+        });
+
+        // Обновление при вводе текста
+        taskDetailsInput.addEventListener('input', updateOrderMessage);
+
+        // Инициализация начального текста заявки
+        updateOrderMessage();
+
+        // Плавное появление секций при прокрутке
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -30px 0px'
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+    </script>
+</body>
+</html>
